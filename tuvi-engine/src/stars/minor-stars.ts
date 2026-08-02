@@ -8,6 +8,7 @@ import {
   StarPlacement,
   MinorStar,
   HeavenlyStem,
+  Gender,
   STEM_INDEX,
 } from '../types';
 
@@ -44,17 +45,16 @@ const KINH_DUONG:   number[] = [3, 4, 6, 7, 6, 7, 9, 10, 0, 1];
 /** Đà La — an theo Can năm */
 const DA_LA:        number[] = [1, 2, 4, 5, 4, 5, 7, 8, 10, 11];
 
-/** Văn Xương — an theo Can năm (nghịch từ Tuất) */
-const VAN_XUONG:    number[] = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+// Văn Xương, Văn Khúc: an theo GIỜ sinh, không phải Can năm
+// (đã chuyển sang placeMinorStarsByHour)
 
-/** Văn Khúc — an theo Can năm (thuận từ Thìn) */
-const VAN_KHUC:     number[] = [4, 5, 6, 7, 8, 9, 10, 11, 0, 1];
+/** Thiên Khôi — an theo Can năm (đã verify với iztro) */
+//                               Giáp Ất  Bính Đinh Mậu Kỷ  Canh Tân Nhâm Quý
+const THIEN_KHOI:   number[] = [1,   0,  11,  11,  1,  0,  1,   6,  3,   3];
 
-/** Thiên Khôi — an theo Can năm */
-const THIEN_KHOI:   number[] = [1, 0, 11, 9, 11, 9, 7, 6, 3, 3];
-
-/** Thiên Việt — an theo Can năm */
-const THIEN_VIET:   number[] = [7, 8, 9, 11, 9, 11, 1, 2, 5, 5];
+/** Thiên Việt — an theo Can năm (đã verify với iztro) */
+//                               Giáp Ất  Bính Đinh Mậu Kỷ  Canh Tân Nhâm Quý
+const THIEN_VIET:   number[] = [7,   8,   9,   9,  7,  8,  7,   2,  5,   5];
 
 // ======================== BY YEAR STEM ========================
 
@@ -70,8 +70,7 @@ export function placeMinorStarsByYearStem(palaces: Palace[], yearStem: HeavenlyS
   placeMinor(palaces, MinorStar.LOC_TON,     LOC_TON[idx]);
   placeMinor(palaces, MinorStar.KINH_DUONG,  KINH_DUONG[idx]);
   placeMinor(palaces, MinorStar.DA_LA,       DA_LA[idx]);
-  placeMinor(palaces, MinorStar.VAN_XUONG,   VAN_XUONG[idx]);
-  placeMinor(palaces, MinorStar.VAN_KHUC,    VAN_KHUC[idx]);
+  // Văn Xương, Văn Khúc: đã chuyển sang an theo giờ
   placeMinor(palaces, MinorStar.THIEN_KHOI,  THIEN_KHOI[idx]);
   placeMinor(palaces, MinorStar.THIEN_VIET,  THIEN_VIET[idx]);
 }
@@ -80,8 +79,6 @@ export function placeMinorStarsByYearStem(palaces: Palace[], yearStem: HeavenlyS
 
 /**
  * Bảng tra Thiên Mã theo tam hợp Chi năm.
- * Thân/Tý/Thìn → Dần(2), Dần/Ngọ/Tuất → Thân(8),
- * Hợi/Mão/Mùi → Tỵ(5), Tỵ/Dậu/Sửu → Hợi(11)
  */
 const THIEN_MA_TABLE: Record<number, number> = {
   8: 2, 0: 2, 4: 2,     // Thân, Tý, Thìn → Dần
@@ -90,24 +87,30 @@ const THIEN_MA_TABLE: Record<number, number> = {
   5: 11, 9: 11, 1: 11,  // Tỵ, Dậu, Sửu → Hợi
 };
 
+/** Thái Tuế 12 thần — vòng thuận từ Thái Tuế */
+const THAI_TUE_RING: MinorStar[] = [
+  MinorStar.THAI_TUE,     // 0
+  MinorStar.THIEU_DUONG,  // 1
+  MinorStar.TANG_MON,     // 2
+  MinorStar.THIEU_AM,     // 3
+  MinorStar.QUAN_PHU,     // 4
+  MinorStar.TU_PHU,       // 5
+  MinorStar.TUE_PHA,      // 6
+  MinorStar.LONG_DUC,     // 7
+  MinorStar.BACH_HO,      // 8
+  MinorStar.PHUC_DUC_TUE, // 9
+  MinorStar.DIEU_KHACH,   // 10
+  MinorStar.BENH_PHU,     // 11
+];
+
 /**
- * An các sao phụ theo Chi năm sinh (Earthly Branch).
- * Gồm: Thái Tuế, Tuế Phá, Tang Môn, Bạch Hổ, Thiên Mã, Hồng Loan, Thiên Hỉ
- * @param palaces - Mảng 12 cung
- * @param yearBranchIndex - Chi năm sinh (0–11)
+ * An sao theo Chi năm: Thái Tuế 12 thần + Thiên Mã + Hồng Loan + Thiên Hỉ
  */
 export function placeMinorStarsByYearBranch(palaces: Palace[], yearBranchIndex: number): void {
-  // Thái Tuế = Chi năm
-  placeMinor(palaces, MinorStar.THAI_TUE, yearBranchIndex);
-
-  // Tuế Phá = đối xung Thái Tuế (+ 6)
-  placeMinor(palaces, MinorStar.TUE_PHA, (yearBranchIndex + 6) % 12);
-
-  // Tang Môn = Thái Tuế + 2
-  placeMinor(palaces, MinorStar.TANG_MON, (yearBranchIndex + 2) % 12);
-
-  // Bạch Hổ = Thái Tuế + 8
-  placeMinor(palaces, MinorStar.BACH_HO, (yearBranchIndex + 8) % 12);
+  // Thái Tuế 12 thần — vòng thuận
+  for (let i = 0; i < 12; i++) {
+    placeMinor(palaces, THAI_TUE_RING[i], (yearBranchIndex + i) % 12);
+  }
 
   // Thiên Mã — tra bảng tam hợp
   const thienMaIndex = THIEN_MA_TABLE[yearBranchIndex];
@@ -128,8 +131,6 @@ export function placeMinorStarsByYearBranch(palaces: Palace[], yearBranchIndex: 
 /**
  * An các sao phụ theo tháng âm lịch.
  * Gồm: Tả Phù, Hữu Bật
- * @param palaces - Mảng 12 cung
- * @param lunarMonth - Tháng âm lịch (1–12)
  */
 export function placeMinorStarsByMonth(palaces: Palace[], lunarMonth: number): void {
   // Tả Phù: tháng 1 → Thìn(4), tháng 2 → Tỵ(5), ... đi thuận
@@ -144,36 +145,102 @@ export function placeMinorStarsByMonth(palaces: Palace[], lunarMonth: number): v
 // ======================== BY HOUR ========================
 
 /**
- * An các sao phụ theo giờ sinh (Địa Chi giờ sinh).
- * Gồm: Địa Không, Địa Kiếp
- * Nếu không biết giờ sinh (hourBranchIndex < 0), bỏ qua.
- * @param palaces - Mảng 12 cung
- * @param hourBranchIndex - Chi giờ sinh (0–11), hoặc < 0 nếu không biết
+ * An các sao phụ theo giờ sinh.
+ * Gồm: Văn Xương, Văn Khúc, Địa Không, Địa Kiếp
  */
 export function placeMinorStarsByHour(palaces: Palace[], hourBranchIndex: number): void {
-  if (hourBranchIndex < 0) {
-    return; // Không biết giờ sinh → bỏ qua Địa Không, Địa Kiếp
-  }
+  if (hourBranchIndex < 0) return;
 
-  // Địa Không = giờ sinh + 1
-  const diaKhongIndex = (hourBranchIndex + 1) % 12;
-  placeMinor(palaces, MinorStar.DIA_KHONG, diaKhongIndex);
+  // Văn Xương: Tuất(10) nghịch theo giờ
+  placeMinor(palaces, MinorStar.VAN_XUONG, (10 - hourBranchIndex + 12) % 12);
 
-  // Địa Kiếp = 11 - giờ sinh
-  const diaKiepIndex = (11 - hourBranchIndex + 12) % 12;
-  placeMinor(palaces, MinorStar.DIA_KIEP, diaKiepIndex);
+  // Văn Khúc: Thìn(4) thuận theo giờ
+  placeMinor(palaces, MinorStar.VAN_KHUC, (4 + hourBranchIndex) % 12);
+
+  // Địa Không: Hợi(11) nghịch theo giờ
+  placeMinor(palaces, MinorStar.DIA_KHONG, (11 - hourBranchIndex + 12) % 12);
+
+  // Địa Kiếp: Hợi(11) thuận theo giờ
+  placeMinor(palaces, MinorStar.DIA_KIEP, (11 + hourBranchIndex) % 12);
+}
+
+// ======================== HỎA TINH & LINH TINH ========================
+
+/**
+ * Khởi điểm Hỏa Tinh & Linh Tinh theo nhóm Chi năm.
+ * Index: [Tý,Sửu,Dần,Mão,Thìn,Tỵ,Ngọ,Mùi,Thân,Dậu,Tuất,Hợi]
+ */
+const HOA_TINH_START: number[] = [2, 3, 1, 9, 2, 3, 1, 9, 2, 3, 1, 9];
+//  Tý→Dần(2), Sửu→Mão(3), Dần→Sửu(1), Mão→Dậu(9), Thìn→Dần(2)...
+const LINH_TINH_START: number[] = [10, 10, 3, 10, 10, 10, 3, 10, 10, 10, 3, 10];
+//  Tý→Tuất(10), Sửu→Tuất(10), Dần→Mão(3), Mão→Tuất(10)...
+
+/**
+ * An Hỏa Tinh & Linh Tinh — phái truyền thống (chiều tùy Âm Dương).
+ * Dương Nam / Âm Nữ → Hỏa thuận, Linh nghịch
+ * Âm Nam / Dương Nữ → Hỏa nghịch, Linh thuận
+ */
+export function placeHuoLinhStars(
+  palaces: Palace[],
+  yearBranchIndex: number,
+  hourBranchIndex: number,
+  yearStemIndex: number,
+  gender: Gender,
+): void {
+  if (hourBranchIndex < 0) return;
+
+  const isDuong = yearStemIndex % 2 === 0;
+  const isMale = gender === Gender.MALE;
+  // Dương Nam / Âm Nữ → true
+  const sameYinYang = (isDuong && isMale) || (!isDuong && !isMale);
+
+  const hoaStart = HOA_TINH_START[yearBranchIndex];
+  const linhStart = LINH_TINH_START[yearBranchIndex];
+
+  // Hỏa: thuận nếu sameYinYang, nghịch nếu khác
+  const hoaIndex = sameYinYang
+    ? (hoaStart + hourBranchIndex) % 12
+    : (hoaStart - hourBranchIndex + 12) % 12;
+
+  // Linh: nghịch nếu sameYinYang, thuận nếu khác
+  const linhIndex = sameYinYang
+    ? (linhStart - hourBranchIndex + 12) % 12
+    : (linhStart + hourBranchIndex) % 12;
+
+  placeMinor(palaces, MinorStar.HOA_TINH, hoaIndex);
+  placeMinor(palaces, MinorStar.LINH_TINH, linhIndex);
+}
+
+// ======================== TUẦN KHÔNG & TRIỆT KHÔNG ========================
+
+/**
+ * Đặt Tuần Không và Triệt Không lên 12 cung (flags, không phải sao).
+ */
+export function placeTuanTriet(
+  palaces: Palace[],
+  yearStemIndex: number,
+  yearBranchIndex: number,
+): void {
+  // --- Triệt Không: theo Can năm ---
+  // stemIndex % 5: 0→Thân/Dậu, 1→Ngọ/Mùi, 2→Thìn/Tỵ, 3→Dần/Mão, 4→Tý/Sửu
+  const triet1 = [8, 6, 4, 2, 0][yearStemIndex % 5];
+  palaces[triet1].trietKhong = true;
+  palaces[triet1 + 1].trietKhong = true;
+
+  // --- Tuần Không: theo Can+Chi năm (xác định Tuần Giáp) ---
+  // Tìm Chi đầu tiên trong Tuần: tuanStart = (yearBranch - yearStem + 12) % 12
+  const tuanStart = (yearBranchIndex - yearStemIndex + 12) % 12;
+  // Hai Chi trống (Tuần Không) = vị trí 10 và 11 trong tuần
+  const tuan1 = (tuanStart + 10) % 12;
+  const tuan2 = (tuanStart + 11) % 12;
+  palaces[tuan1].tuanKhong = true;
+  palaces[tuan2].tuanKhong = true;
 }
 
 // ======================== ORCHESTRATION ========================
 
 /**
  * An toàn bộ sao phụ vào 12 cung.
- * Gọi lần lượt các hàm an sao theo Can năm, Chi năm, tháng, giờ.
- * @param palaces - Mảng 12 cung
- * @param yearStem - Can năm sinh
- * @param yearBranchIndex - Chi năm sinh (0–11)
- * @param lunarMonth - Tháng âm lịch (1–12)
- * @param hourBranchIndex - Chi giờ sinh (0–11), hoặc < 0 nếu không biết
  */
 export function placeAllMinorStars(
   palaces: Palace[],
@@ -181,9 +248,15 @@ export function placeAllMinorStars(
   yearBranchIndex: number,
   lunarMonth: number,
   hourBranchIndex: number,
+  gender: Gender,
 ): void {
+  const yearStemIndex = STEM_INDEX[yearStem];
+
   placeMinorStarsByYearStem(palaces, yearStem);
   placeMinorStarsByYearBranch(palaces, yearBranchIndex);
   placeMinorStarsByMonth(palaces, lunarMonth);
   placeMinorStarsByHour(palaces, hourBranchIndex);
+  placeHuoLinhStars(palaces, yearBranchIndex, hourBranchIndex, yearStemIndex, gender);
+  placeTuanTriet(palaces, yearStemIndex, yearBranchIndex);
 }
+

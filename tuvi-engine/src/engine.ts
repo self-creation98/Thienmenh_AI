@@ -15,6 +15,9 @@ import { placeAllMajorStars } from './stars/major-stars';
 import { placeAllMinorStars } from './stars/minor-stars';
 import { applyTransformations } from './stars/transformations';
 import { applyBrightness } from './stars/brightness';
+import { placeLifeStageStars } from './stars/life-stages';
+import { placeDoctorStars } from './stars/doctor-stars';
+import { placeMiscStars } from './stars/misc-stars';
 import { getLuckDirection, getMajorLuck, getMinorLuckMap } from './luck-periods';
 
 /**
@@ -26,7 +29,7 @@ export function buildTuViChart(input: BirthInput): TuViChart {
   // ──────────────────────────────────────────────
   // 1. Chuyển dương lịch → âm lịch
   // ──────────────────────────────────────────────
-  const lunarDate = solarToLunar(input.solarYear, input.solarMonth, input.solarDay);
+  const lunarDate = solarToLunar(input.solarYear, input.solarMonth, input.solarDay, input.birthHour);
 
   // ──────────────────────────────────────────────
   // 2. Xác định Chi giờ sinh
@@ -56,15 +59,53 @@ export function buildTuViChart(input: BirthInput): TuViChart {
   placeAllMajorStars(palaces, lunarDate.day, cucNumber);
 
   // ──────────────────────────────────────────────
-  // 7. An sao phụ
+  // 7. An sao phụ (Lục Cát, Lục Sát, Thái Tuế 12, Hỏa/Linh, Tuần/Triệt)
   // ──────────────────────────────────────────────
   const yearBranchIndex = BRANCH_INDEX[lunarDate.yearBranch];
+  const yearStemIndex = STEM_INDEX[lunarDate.yearStem];
   placeAllMinorStars(
     palaces,
     lunarDate.yearStem,
     yearBranchIndex,
     lunarDate.month,
     hourBranchIndex,
+    input.gender,
+  );
+
+  // ──────────────────────────────────────────────
+  // 7b. An Trường Sinh 12 thần
+  // ──────────────────────────────────────────────
+  placeLifeStageStars(palaces, cucNumber, yearStemIndex, input.gender);
+
+  // ──────────────────────────────────────────────
+  // 7c. An Bác Sĩ 12 thần (khởi từ Lộc Tồn)
+  // ──────────────────────────────────────────────
+  const locTonStar = palaces.flatMap(p => p.minorStars).find(s => s.star === 'Lộc Tồn');
+  if (locTonStar) {
+    placeDoctorStars(palaces, locTonStar.palaceIndex, yearStemIndex, input.gender);
+  }
+
+  // ──────────────────────────────────────────────
+  // 7d. An Tạp Diệu (~30 sao)
+  // ──────────────────────────────────────────────
+  // Cần vị trí Tả Phù, Hữu Bật, Văn Xương, Văn Khúc đã an trước đó
+  const taPhuIndex = (3 + lunarDate.month) % 12;
+  const huuBatIndex = (11 - lunarDate.month + 12) % 12;
+  const vanXuongIndex = hourBranchIndex >= 0 ? (10 - hourBranchIndex + 12) % 12 : 10;
+  const vanKhucIndex = hourBranchIndex >= 0 ? (4 + hourBranchIndex) % 12 : 4;
+  placeMiscStars(
+    palaces,
+    yearBranchIndex,
+    yearStemIndex,
+    lunarDate.month,
+    lunarDate.day,
+    hourBranchIndex,
+    menhPalaceIndex,
+    thanPalaceIndex,
+    taPhuIndex,
+    huuBatIndex,
+    vanXuongIndex,
+    vanKhucIndex,
   );
 
   // ──────────────────────────────────────────────

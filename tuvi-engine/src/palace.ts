@@ -118,13 +118,15 @@ export function getCuc(
 // ======================== KHỞI TẠO 12 CUNG ========================
 
 /**
- * Khởi tạo 12 cung Tử Vi với tên cung được gán đi NGHỊCH từ Cung Mệnh
+ * Khởi tạo 12 cung Tử Vi với tên cung được gán đi THUẬN từ Cung Mệnh
  *
- * Thứ tự gán tên (PALACE_ORDER):
+ * Thứ tự gán tên (PALACE_ORDER), đi thuận (tăng index) từ Mệnh:
  *   - Cung tại menhBranchIndex → Mệnh (PALACE_ORDER[0])
- *   - Cung tại (menhBranchIndex - 1 + 12) % 12 → Phụ Mẫu (PALACE_ORDER[1])
- *   - Cung tại (menhBranchIndex - 2 + 12) % 12 → Phúc Đức (PALACE_ORDER[2])
- *   - ... tiếp tục đi nghịch cho đến Huynh Đệ (PALACE_ORDER[11])
+ *   - Cung tại (menhBranchIndex + 1) % 12 → Phụ Mẫu (PALACE_ORDER[1])
+ *   - Cung tại (menhBranchIndex + 2) % 12 → Phúc Đức (PALACE_ORDER[2])
+ *   - ... tiếp tục đi thuận cho đến Huynh Đệ (PALACE_ORDER[11])
+ *
+ * Đã verify với iztro: Thiên Di luôn đối xứng Mệnh (cách 6 cung).
  *
  * @param menhBranchIndex - Index Địa Chi của Cung Mệnh (0–11)
  * @param thanBranchIndex - Index Địa Chi của Cung Thân (0–11)
@@ -140,11 +142,13 @@ export function initPalaces(menhBranchIndex: number, thanBranchIndex: number): P
     minorStars: [],
     isMenhPalace: index === menhBranchIndex,
     isThanPalace: index === thanBranchIndex,
+    tuanKhong: false,
+    trietKhong: false,
   }));
 
-  // Gán tên cung đi nghịch từ Mệnh
+  // Gán tên cung đi thuận từ Mệnh (tăng index)
   for (let i = 0; i < 12; i++) {
-    const palaceIndex = ((menhBranchIndex - i) % 12 + 12) % 12;
+    const palaceIndex = (menhBranchIndex + i) % 12;
     palaces[palaceIndex].name = PALACE_ORDER[i];
   }
 

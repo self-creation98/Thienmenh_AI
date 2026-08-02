@@ -23,24 +23,28 @@ const H = StarStrength.HAM;    // Hãm — yếu
 // ======================== LOOKUP TABLE ========================
 
 /**
- * Bảng độ sáng: MajorStar → [Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi]
- * Index 0–11 tương ứng Earthly Branch index.
+ * Bảng độ sáng theo trường phái Việt Nam (5 cấp: Miếu > Vượng > Đắc > Bình > Hãm)
+ * Nguồn: cohoc.net, tuviglobal.com, tuvilyso.org, lyso.vn
+ * Thứ tự: [Tý, Sửu, Dần, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu, Tuất, Hợi]
+ *
+ * Lưu ý: Tử Vi và Thiên Phủ KHÔNG CÓ HÃM (dùng Bình thay thế)
  */
 const BRIGHTNESS_TABLE: Record<MajorStar, StarStrength[]> = {
-  [MajorStar.TU_VI]:       [V, M, D, H, B, V, M, D, B, H, M, V],
-  [MajorStar.THIEN_CO]:    [M, H, V, M, D, B, B, H, V, M, D, B],
-  [MajorStar.THAI_DUONG]:  [H, B, M, V, M, V, M, D, B, H, H, H],
-  [MajorStar.VU_KHUC]:     [B, M, D, B, M, V, H, B, D, V, M, H],
-  [MajorStar.THIEN_DONG]:  [B, H, M, B, H, V, V, H, M, D, H, B],
-  [MajorStar.LIEM_TRINH]:  [B, H, V, B, M, D, B, H, M, B, D, V],
-  [MajorStar.THIEN_PHU]:   [M, V, D, B, M, V, M, D, B, V, M, V],
-  [MajorStar.THAI_AM]:     [M, V, M, D, B, H, H, H, H, B, D, M],
-  [MajorStar.THAM_LANG]:   [V, M, B, H, M, V, B, M, D, H, B, V],
-  [MajorStar.CU_MON]:      [V, M, B, M, V, D, B, H, D, H, B, V],
-  [MajorStar.THIEN_TUONG]: [M, D, V, B, H, B, M, V, D, B, H, B],
-  [MajorStar.THIEN_LUONG]: [M, B, V, M, D, V, B, H, B, D, M, H],
-  [MajorStar.THAT_SAT]:    [M, V, M, B, H, V, M, B, B, H, D, V],
-  [MajorStar.PHA_QUAN]:    [H, M, D, B, V, B, H, M, D, B, V, B],
+  //                          Tý  Sửu Dần  Mão  Thìn Tỵ   Ngọ  Mùi  Thân Dậu  Tuất Hợi
+  [MajorStar.TU_VI]:       [B,  D,  M,  B,  V,  B,  M,  D,  M,  B,  V,  B],
+  [MajorStar.THIEN_CO]:    [D,  D,  H,  M,  M,  V,  D,  D,  V,  M,  M,  H],
+  [MajorStar.THAI_DUONG]:  [H,  D,  V,  V,  V,  M,  M,  D,  H,  H,  H,  H],
+  [MajorStar.VU_KHUC]:     [V,  M,  V,  D,  M,  H,  V,  M,  V,  D,  M,  H],
+  [MajorStar.THIEN_DONG]:  [V,  H,  M,  D,  H,  D,  H,  H,  M,  H,  H,  D],
+  [MajorStar.LIEM_TRINH]:  [V,  D,  V,  H,  M,  H,  V,  D,  V,  H,  M,  H],
+  [MajorStar.THIEN_PHU]:   [M,  B,  M,  B,  V,  D,  M,  D,  M,  B,  V,  D],
+  [MajorStar.THAI_AM]:     [V,  D,  H,  H,  H,  H,  H,  D,  V,  M,  M,  M],
+  [MajorStar.THAM_LANG]:   [H,  M,  D,  H,  V,  H,  H,  M,  D,  H,  V,  H],
+  [MajorStar.CU_MON]:      [V,  H,  V,  M,  H,  H,  V,  H,  D,  M,  H,  D],
+  [MajorStar.THIEN_TUONG]: [V,  D,  M,  H,  V,  D,  V,  D,  M,  H,  V,  D],
+  [MajorStar.THIEN_LUONG]: [V,  D,  V,  V,  M,  H,  M,  D,  V,  H,  M,  H],
+  [MajorStar.THAT_SAT]:    [M,  D,  M,  H,  H,  V,  M,  D,  M,  H,  H,  V],
+  [MajorStar.PHA_QUAN]:    [M,  V,  H,  H,  D,  H,  M,  V,  H,  H,  D,  H],
 };
 
 // ======================== PUBLIC FUNCTION ========================

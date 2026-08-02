@@ -96,36 +96,132 @@ export enum MajorStar {
   PHA_QUAN    = 'Phá Quân',
 }
 
-/** Sao Phụ (Minor Stars) — nhóm MVP */
+/** Sao Phụ (Minor Stars) */
 export enum MinorStar {
-  // Theo Can năm sinh
-  LOC_TON     = 'Lộc Tồn',
-  KINH_DUONG  = 'Kình Dương',
-  DA_LA       = 'Đà La',
+  // ─── Lục Cát (6 Auspicious) ───
+  TA_PHU      = 'Tả Phù',
+  HUU_BAT     = 'Hữu Bật',
   VAN_XUONG   = 'Văn Xương',
   VAN_KHUC    = 'Văn Khúc',
   THIEN_KHOI  = 'Thiên Khôi',
   THIEN_VIET  = 'Thiên Việt',
-  // Theo Chi năm sinh
-  THIEN_MA    = 'Thiên Mã',
-  THAI_TUE    = 'Thái Tuế',
-  TUE_PHA     = 'Tuế Phá',
-  TANG_MON    = 'Tang Môn',
-  BACH_HO     = 'Bạch Hổ',
-  THIEN_KHOC  = 'Thiên Khốc',
-  THIEN_HU    = 'Thiên Hư',
-  HONG_LOAN   = 'Hồng Loan',
-  THIEN_HI    = 'Thiên Hỉ',
-  // Theo tháng sinh
-  TA_PHU      = 'Tả Phù',
-  HUU_BAT     = 'Hữu Bật',
-  // Theo giờ sinh
+
+  // ─── Lục Sát (6 Malefic) ───
+  KINH_DUONG  = 'Kình Dương',
+  DA_LA       = 'Đà La',
+  HOA_TINH    = 'Hỏa Tinh',
+  LINH_TINH   = 'Linh Tinh',
   DIA_KHONG   = 'Địa Không',
   DIA_KIEP    = 'Địa Kiếp',
-  // Khác
+
+  // ─── Lộc Tồn + Thiên Mã ───
+  LOC_TON     = 'Lộc Tồn',
+  THIEN_MA    = 'Thiên Mã',
+
+  // ─── Thái Tuế 12 thần ───
+  THAI_TUE    = 'Thái Tuế',
+  THIEU_DUONG = 'Thiếu Dương',
+  TANG_MON    = 'Tang Môn',
+  THIEU_AM    = 'Thiếu Âm',
+  QUAN_PHU    = 'Quan Phù',
+  TU_PHU      = 'Tử Phù',
+  TUE_PHA     = 'Tuế Phá',
+  LONG_DUC    = 'Long Đức',
+  BACH_HO     = 'Bạch Hổ',
+  PHUC_DUC_TUE = 'Phúc Đức',
+  DIEU_KHACH  = 'Điếu Khách',
+  BENH_PHU    = 'Bệnh Phù',
+
+  // ─── Hồng Loan / Thiên Hỉ ───
+  HONG_LOAN   = 'Hồng Loan',
+  THIEN_HI    = 'Thiên Hỉ',
+
+  // ─── Tạp Diệu theo Chi năm ───
+  LONG_TRI    = 'Long Trì',
+  PHUNG_CAC   = 'Phụng Các',
+  THIEN_KHOC  = 'Thiên Khốc',
+  THIEN_HU    = 'Thiên Hư',
+  CO_THAN     = 'Cô Thần',
+  QUA_TU      = 'Quả Tú',
+  PHA_TOAI    = 'Phá Toái',
+  HOA_CAI     = 'Hoa Cái',
+  HAM_TRI     = 'Hàm Trì',
+  THIEN_DUC   = 'Thiên Đức',
+  NGUYET_DUC  = 'Nguyệt Đức',
+  THIEN_KHONG_DIEUTINH = 'Thiên Không',
+  PHI_LIEM    = 'Phi Liêm',
+  THIEN_TAI   = 'Thiên Tài',
+  THIEN_THO   = 'Thiên Thọ',
+
+  // ─── Tạp Diệu theo Can năm ───
+  THIEN_QUAN  = 'Thiên Quan',
+  THIEN_PHUC  = 'Thiên Phúc',
+  THIEN_TRU   = 'Thiên Trù',
+
+  // ─── Tạp Diệu theo tháng ───
   THIEN_HINH  = 'Thiên Hình',
-  THIEN_RIEU  = 'Thiên Riêu',
   THIEN_DIEU  = 'Thiên Diêu',
+  GIAI_THAN   = 'Giải Thần',
+  AM_SAT      = 'Âm Sát',
+  THIEN_NGUYET = 'Thiên Nguyệt',
+  THIEN_VU    = 'Thiên Vu',
+
+  // ─── Tạp Diệu theo ngày ───
+  TAM_THAI    = 'Tam Thai',
+  BAT_TOA     = 'Bát Tọa',
+  AN_QUANG    = 'Ân Quang',
+  THIEN_QUY   = 'Thiên Quý',
+
+  // ─── Tạp Diệu theo giờ ───
+  DAI_PHU     = 'Đài Phụ',
+  PHONG_CAO   = 'Phong Cáo',
+
+  // ─── Đặc biệt (theo vị trí cung) ───
+  THIEN_THUONG = 'Thiên Thương',
+  THIEN_SU    = 'Thiên Sứ',
+
+  // ─── Cố định / đặc biệt ───
+  THIEN_LA    = 'Thiên La',
+  DIA_VONG    = 'Địa Võng',
+  NIEN_GIAI   = 'Niên Giải',
+  LUU_HA      = 'Lưu Hà',
+  DAO_HOA     = 'Đào Hoa',
+  THIEN_Y     = 'Thiên Y',
+  TUAN_KHONG  = 'Tuần Không',
+  TRIET_LO    = 'Triệt Lộ',
+  KHONG_VONG  = 'Không Vong',
+}
+
+/** Trường Sinh 12 thần */
+export enum LifeStageStar {
+  TRUONG_SINH = 'Trường Sinh',
+  MOC_DUC     = 'Mộc Dục',
+  QUAN_DOI    = 'Quan Đới',
+  LAM_QUAN    = 'Lâm Quan',
+  DE_VUONG    = 'Đế Vượng',
+  SUY         = 'Suy',
+  BENH        = 'Bệnh',
+  TU          = 'Tử',
+  MO          = 'Mộ',
+  TUYET       = 'Tuyệt',
+  THAI        = 'Thai',
+  DUONG       = 'Dưỡng',
+}
+
+/** Bác Sĩ 12 thần */
+export enum DoctorStar {
+  BAC_SI      = 'Bác Sĩ',
+  LUC_SI      = 'Lực Sĩ',
+  THANH_LONG  = 'Thanh Long',
+  TIEU_HAO    = 'Tiểu Hao',
+  TUONG_QUAN  = 'Tướng Quân',
+  TAU_THU     = 'Tấu Thư',
+  PHI_LIEM_BS = 'Phi Liêm',
+  HY_THAN     = 'Hỷ Thần',
+  BENH_PHU_BS = 'Bệnh Phù',
+  DAI_HAO     = 'Đại Hao',
+  PHUC_BINH   = 'Phục Binh',
+  QUAN_PHU_BS = 'Quan Phủ',
 }
 
 /** Tứ Hóa — biến hóa gắn vào sao */
@@ -169,11 +265,12 @@ export interface LunarDate {
 
 /** Vị trí một sao trong lá số */
 export interface StarPlacement {
-  star:            MajorStar | MinorStar;
+  star:            MajorStar | MinorStar | LifeStageStar | DoctorStar;
   palaceIndex:     number;              // 0–11 (Tý=0, Sửu=1, ... Hợi=11)
   strength?:       StarStrength;        // Độ sáng (chủ yếu cho Chính Tinh)
   isMajor:         boolean;
   transformation?: TransformationType;  // Tứ Hóa gắn vào sao này (nếu có)
+  category?:       'major' | 'minor' | 'lifeStage' | 'doctor'; // Phân loại sao
 }
 
 /** Một cung trong lá số */
@@ -185,6 +282,8 @@ export interface Palace {
   minorStars:   StarPlacement[];
   isMenhPalace: boolean;          // Cung Mệnh
   isThanPalace: boolean;          // Cung Thân
+  tuanKhong:    boolean;          // Tuần Không đóng tại cung này
+  trietKhong:   boolean;          // Triệt Không đóng tại cung này
 }
 
 /** Một giai đoạn Đại Hạn (10 năm) */

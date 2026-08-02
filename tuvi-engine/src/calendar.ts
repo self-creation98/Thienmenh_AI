@@ -13,14 +13,34 @@ import {
 } from './types';
 
 /**
- * Chuyển đổi ngày Dương lịch sang Âm lịch
- * @param year - Năm dương lịch (VD: 1990)
+ * Chuyển đổi ngày Dương lịch sang Âm lịch, có xử lý giờ Tý đêm (23h)
+ *
+ * Nếu sinh lúc 23:00–23:59, theo mệnh lý đã sang ngày mới (giờ Tý).
+ * → Cộng 1 ngày dương lịch trước khi chuyển đổi.
+ * lunar-javascript tự xử lý rollover tháng/năm.
+ *
+ * Nếu sinh lúc 0:00–0:59, người dùng đã ghi ngày mới rồi → không cần +1.
+ *
+ * @param year - Năm dương lịch
  * @param month - Tháng dương lịch (1–12)
  * @param day - Ngày dương lịch (1–31)
+ * @param birthHour - Giờ sinh (0–23), mặc định -1 nếu không biết
  * @returns LunarDate chứa thông tin ngày âm lịch kèm Can Chi năm
  */
-export function solarToLunar(year: number, month: number, day: number): LunarDate {
-  const solar = Solar.fromYmd(year, month, day);
+export function solarToLunar(year: number, month: number, day: number, birthHour: number = -1): LunarDate {
+  // Giờ Tý đêm (23h) → +1 ngày dương lịch trước khi convert
+  let solarYear = year;
+  let solarMonth = month;
+  let solarDay = day;
+
+  if (birthHour === 23) {
+    const d = new Date(year, month - 1, day + 1); // JS Date handles overflow
+    solarYear = d.getFullYear();
+    solarMonth = d.getMonth() + 1;
+    solarDay = d.getDate();
+  }
+
+  const solar = Solar.fromYmd(solarYear, solarMonth, solarDay);
   const lunar = solar.getLunar();
 
   const lunarYear: number = lunar.getYear();

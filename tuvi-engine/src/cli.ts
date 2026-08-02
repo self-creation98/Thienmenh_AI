@@ -100,13 +100,14 @@ function printChart(chart: TuViChart): void {
   console.log(`  Hướng Đại Hạn: ${luckDirection === 'forward' ? 'Thuận ➡' : 'Nghịch ⬅'}`);
   console.log('═══════════════════════════════════════════════════════════════');
 
-  // ─── 12 Cung ───
+  // ─── 12 Cung (bắt đầu từ Mệnh, đi thuận) ───
   console.log('');
   console.log('  ── 12 CUNG ──');
   console.log('');
 
-  for (const palace of palaces) {
-    console.log(formatPalace(palace));
+  for (let i = 0; i < 12; i++) {
+    const idx = (chart.menhPalaceIndex + i) % 12;
+    console.log(formatPalace(palaces[idx]));
     console.log('  ─────────────────────────────────────');
   }
 
@@ -148,6 +149,8 @@ function getCucName(cucNumber: number): string {
   return names[cucNumber] || `Cục ${cucNumber}`;
 }
 
+
+
 // ======================== MAIN ========================
 
 function main(): void {
@@ -156,7 +159,6 @@ function main(): void {
 
   try {
     const chart = buildTuViChart(input);
-
     if (isJson) {
       console.log(JSON.stringify(chart, null, 2));
     } else {
